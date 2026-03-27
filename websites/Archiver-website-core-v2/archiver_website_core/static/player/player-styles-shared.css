@@ -1,0 +1,55 @@
+/*  ────────────────────────────────────────────────────────────
+    SHARED  – grid, stage wrapper, scrollbars, breakpoints
+    ──────────────────────────────────────────────────────────── */
+
+#stage {
+  padding: 70px 2% 0;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+#primary-row-and-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+#primary-row {
+  display: flex;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+#chat-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--highlight-1) var(--primary-0);
+}
+
+#chat-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+#chat-scroll::-webkit-scrollbar-thumb {
+  background: var(--highlight-1);
+}
+
+@media (max-width: 980px) {
+  #stage {
+    padding: 70px 3% 0;
+  }
+
+  #primary-row {
+    flex-direction: column;
+  }
+
+  #video-col {
+    flex: 1 1 auto;
+  }
+
+  #chat-col {
+    flex: 1 1 auto;
+    margin-top: 1rem;
+    max-width: none;
+  }
+}

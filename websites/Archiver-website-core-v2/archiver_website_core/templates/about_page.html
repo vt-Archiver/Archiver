@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MM/A - {{ page_title }}</title>
+  {% if favicon_svg_url %}<link rel="icon" type="image/svg+xml" href="{{ favicon_svg_url }}">{% endif %}
+  {% if favicon_png_url %}<link rel="icon" type="image/png" href="{{ favicon_png_url }}">{% endif %}
+  <link rel="shortcut icon" href="{{ favicon_shortcut_url }}">
+  {% if apple_touch_icon_url %}<link rel="apple-touch-icon" href="{{ apple_touch_icon_url }}">{% endif %}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='nav/nav-styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/scrollbars.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='about/about.css') }}">
+</head>
+
+<body class="page-with-nav">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="header-container"></div>
+
+  <main id="main-content" class="main-content about-main">
+    <section class="about-heading">
+      <p class="about-kicker">Archive Guide</p>
+      <h1 class="about-title">{{ page_title }}</h1>
+      <p class="about-subtitle">{{ page_intro }}</p>
+    </section>
+
+    <div class="about-tablist" role="tablist" aria-label="About sections">
+      {% for tab in tabs %}
+        <button
+          type="button"
+          class="about-tab{% if loop.first %} active{% endif %}"
+          id="tab-{{ tab.get('id') }}"
+          data-tab="{{ tab.get('id') }}"
+          role="tab"
+          aria-selected="{{ 'true' if loop.first else 'false' }}"
+          aria-controls="panel-{{ tab.get('id') }}"
+          tabindex="{{ '0' if loop.first else '-1' }}"
+        >
+          {{ tab.get('label') }}
+        </button>
+      {% endfor %}
+    </div>
+
+    {% for tab in tabs %}
+      <section
+        class="about-panel{% if loop.first %} active{% endif %}"
+        id="panel-{{ tab.get('id') }}"
+        data-panel="{{ tab.get('id') }}"
+        role="tabpanel"
+        aria-labelledby="tab-{{ tab.get('id') }}"
+        {% if not loop.first %}hidden{% endif %}
+      >
+        <article class="about-card" id="{{ tab.get('id') }}">
+          <p class="about-card-eyebrow">{{ tab.get('eyebrow') }}</p>
+          <h2 class="about-card-title">{{ tab.get('title') }}</h2>
+          <p class="about-card-body">{{ tab.get('body') }}</p>
+
+          {% if tab.get('items') %}
+            <ul class="about-card-list">
+              {% for item in tab.get('items') %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+
+          {% if tab.get('links') %}
+            <div class="about-link-grid">
+              {% for link in tab.get('links') %}
+                <a class="about-link-card" href="{{ link.get('url') }}" target="{{ link.get('target') or '_blank' }}">
+                  <span class="about-link-title">{{ link.get('label') }}</span>
+                  {% if link.get('note') %}
+                    <span class="about-link-note">{{ link.get('note') }}</span>
+                  {% endif %}
+                  <span class="about-link-url">{{ link.get('url') }}</span>
+                </a>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </article>
+      </section>
+    {% endfor %}
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script>
+    const partialUrls = {
+      nav: "{{ url_for('partial_nav') }}",
+      footer: "{{ url_for('partial_footer') }}"
+    };
+  </script>
+
+  <script src="{{ url_for('static', filename='js/loadPartials.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  <script src="{{ url_for('static', filename='nav/nav-script.js') }}"></script>
+  <script src="{{ url_for('static', filename='about/about-tabs.js') }}"></script>
+</body>
+</html>

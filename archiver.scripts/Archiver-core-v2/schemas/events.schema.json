@@ -1,0 +1,97 @@
+{
+  "$defs": {
+    "EventLevel": {
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ],
+      "title": "EventLevel",
+      "type": "string"
+    },
+    "EventType": {
+      "enum": [
+        "ingest_started",
+        "ingest_completed",
+        "ingest_failed",
+        "metadata_written",
+        "chat_imported",
+        "video_downloaded",
+        "hls_packaged",
+        "thumbnail_saved",
+        "legacy_indexed",
+        "validation_warning"
+      ],
+      "title": "EventType",
+      "type": "string"
+    },
+    "MediaEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "title": "At",
+          "type": "string"
+        },
+        "data": {
+          "additionalProperties": true,
+          "title": "Data",
+          "type": "object"
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "event_type": {
+          "$ref": "#/$defs/EventType"
+        },
+        "level": {
+          "$ref": "#/$defs/EventLevel"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "at",
+        "event_type",
+        "level",
+        "message",
+        "data"
+      ],
+      "title": "MediaEvent",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "events": {
+      "items": {
+        "$ref": "#/$defs/MediaEvent"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "events_type": {
+      "title": "Events Type",
+      "type": "string"
+    },
+    "media_key": {
+      "title": "Media Key",
+      "type": "string"
+    },
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "events_type",
+    "media_key",
+    "events"
+  ],
+  "title": "MediaEventsV2",
+  "type": "object"
+}

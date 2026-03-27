@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MM/A - Operator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/scrollbars.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='operator/operator.css') }}">
+</head>
+<body class="operator-page">
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+  <main class="operator-shell">
+    <header class="operator-header">
+      <div>
+        <p class="operator-kicker">Archiver v2</p>
+        <h1>Operator Console</h1>
+        <p class="operator-subtitle">{{ streamer }}</p>
+      </div>
+      <div class="operator-header-actions">
+        <a href="{{ url_for('operator_bp.change_password') }}" class="operator-btn operator-btn-outline">Change Password</a>
+        <a href="{{ url_for('operator_bp.logout') }}" class="operator-btn operator-btn-outline operator-btn-logout">Logout</a>
+      </div>
+    </header>
+
+    <!-- Tab bar -->
+    <nav class="operator-tabs" role="tablist">
+      <button class="operator-tab active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+      <button class="operator-tab" data-tab="discover" role="tab" aria-selected="false">Discover</button>
+      <button class="operator-tab" data-tab="queue" role="tab" aria-selected="false">Queue</button>
+      <button class="operator-tab" data-tab="logs" role="tab" aria-selected="false">Logs</button>
+      <button class="operator-tab" data-tab="settings" role="tab" aria-selected="false">Settings</button>
+    </nav>
+
+    <!-- ═══════ OVERVIEW TAB ═══════ -->
+    <section class="operator-panel active" id="panel-overview" role="tabpanel">
+      <div class="operator-grid">
+        <section class="operator-card">
+          <h2>Live Monitor</h2>
+          <div id="live-monitor-controls" style="display:flex;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap">
+            <input id="live-channels" type="text" placeholder="Channels (comma-separated)"
+                   style="flex:1;min-width:180px;padding:0.4rem 0.7rem;border:1.5px solid var(--secondary-0,#555);border-radius:var(--radius-default,6px);background:transparent;color:var(--text-color);font-family:var(--font-family,inherit);font-size:0.85rem;outline:none">
+            <button id="live-start-btn" class="operator-btn" style="font-size:0.78rem;padding:0.4rem 0.8rem">Start</button>
+            <button id="live-stop-btn" class="operator-btn operator-btn-outline" style="font-size:0.78rem;padding:0.4rem 0.8rem">Stop</button>
+            <button id="live-reconcile-btn" class="operator-btn operator-btn-outline" style="font-size:0.78rem;padding:0.4rem 0.8rem">Reconcile</button>
+          </div>
+          <pre id="live-monitor-state" class="operator-json" role="log" aria-live="polite"></pre>
+        </section>
+        <section class="operator-card">
+          <h2>Active Sessions</h2>
+          <div id="live-sessions-list" class="operator-list"></div>
+        </section>
+        <section class="operator-card">
+          <h2>Emotes</h2>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <button id="emote-refresh-both" class="operator-btn" style="font-size:0.78rem;padding:0.4rem 0.8rem">Refresh All</button>
+            <button id="emote-refresh-twitch" class="operator-btn operator-btn-outline" style="font-size:0.78rem;padding:0.4rem 0.8rem">Twitch Only</button>
+            <button id="emote-refresh-7tv" class="operator-btn operator-btn-outline" style="font-size:0.78rem;padding:0.4rem 0.8rem">7TV Only</button>
+          </div>
+          <div id="emote-result" style="margin-top:0.5rem;font-size:0.82rem" hidden></div>
+        </section>
+        <section class="operator-card">
+          <h2>Recent Runs <span id="run-count" class="count-badge"></span></h2>
+          <div id="run-list" class="operator-list"></div>
+        </section>
+        <section class="operator-card">
+          <h2>Recent Errors <span id="error-count" class="count-badge"></span></h2>
+          <div id="error-list" class="operator-list"></div>
+        </section>
+        <section class="operator-card operator-card-wide">
+          <h2>Indexed Media <span id="media-count" class="count-badge"></span></h2>
+          <div id="media-list" class="operator-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ═══════ DISCOVER TAB ═══════ -->
+    <section class="operator-panel" id="panel-discover" role="tabpanel" hidden>
+      <section class="operator-card operator-card-wide">
+        <h2>Discover VODs</h2>
+        <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap">
+          <input id="discover-channel" type="text" placeholder="Twitch channel login"
+                 style="flex:1;min-width:200px;padding:0.4rem 0.7rem;border:1.5px solid var(--secondary-0,#555);border-radius:var(--radius-default,6px);background:transparent;color:var(--text-color);font-family:var(--font-family,inherit);font-size:0.85rem;outline:none">
+          <button id="discover-btn" class="operator-btn">Search</button>
+          <button id="sync-coverage-btn" class="operator-btn operator-btn-outline">Sync Coverage</button>
+        </div>
+        <div id="discover-error" style="color:var(--color-exclude,#e57373);font-size:0.82rem;margin-bottom:0.5rem" hidden></div>
+        <div id="discover-results" class="operator-list"></div>
+      </section>
+      <section class="operator-card operator-card-wide">
+        <h2>YouTube Discovery</h2>
+        <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap">
+          <input id="yt-discover-url" type="text" placeholder="YouTube channel, playlist, or video URL"
+                 style="flex:1;min-width:250px;padding:0.4rem 0.7rem;border:1.5px solid var(--secondary-0,#555);border-radius:var(--radius-default,6px);background:transparent;color:var(--text-color);font-family:var(--font-family,inherit);font-size:0.85rem;outline:none">
+          <button id="yt-discover-btn" class="operator-btn">Search</button>
+        </div>
+        <div id="yt-discover-error" style="color:var(--color-exclude,#e57373);font-size:0.82rem;margin-bottom:0.5rem" hidden></div>
+        <div id="yt-discover-results" class="operator-list"></div>
+      </section>
+    </section>
+
+    <!-- ═══════ QUEUE TAB ═══════ -->
+    <section class="operator-panel" id="panel-queue" role="tabpanel" hidden>
+      <section class="operator-card operator-card-wide">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem">
+          <h2 style="margin:0">Job Queue <span id="queue-count" class="count-badge"></span></h2>
+          <button id="refresh-queue" class="operator-btn operator-btn-outline" style="font-size:0.78rem;padding:0.35rem 0.7rem">Refresh</button>
+        </div>
+        <div id="queue-list" class="operator-list"></div>
+      </section>
+      <section class="operator-card operator-card-wide">
+        <h2>Quick Add Job</h2>
+        <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap;align-items:flex-end">
+          <div style="display:flex;flex-direction:column;gap:0.25rem">
+            <label style="font-size:0.72rem;color:var(--secondary-0)">Job Type</label>
+            <select id="quick-job-type" style="padding:0.4rem 0.6rem;border:1.5px solid var(--secondary-0,#555);border-radius:var(--radius-default,6px);background:transparent;color:var(--text-color);font-family:var(--font-family,inherit);font-size:0.82rem;outline:none">
+              <option value="twitch_vod_ingest">Twitch VOD Ingest</option>
+              <option value="youtube_ingest">YouTube Video Ingest</option>
+              <option value="youtube_batch_ingest">YouTube Batch Ingest</option>
+              <option value="emote_refresh">Emote Refresh</option>
+            </select>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:0.25rem;min-width:200px">
+            <label id="quick-job-param-label" style="font-size:0.72rem;color:var(--secondary-0)">VOD ID</label>
+            <input id="quick-job-param" type="text" placeholder="e.g. 2125456565"
+                   style="padding:0.4rem 0.7rem;border:1.5px solid var(--secondary-0,#555);border-radius:var(--radius-default,6px);background:transparent;color:var(--text-color);font-family:var(--font-family,inherit);font-size:0.85rem;outline:none">
+          </div>
+          <button id="quick-job-btn" class="operator-btn" style="font-size:0.78rem;padding:0.4rem 0.8rem">Add to Queue</button>
+        </div>
+        <div id="quick-job-result" style="font-size:0.82rem;margin-top:0.25rem" hidden></div>
+      </section>
+    </section>
+
+    <!-- ═══════ LOGS TAB ═══════ -->
+    <section class="operator-panel" id="panel-logs" role="tabpanel" hidden>
+      <section class="operator-card operator-card-wide">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem">
+          <h2 style="margin:0">Activity Log</h2>
+          <button id="refresh-logs" class="operator-btn operator-btn-outline" style="font-size:0.78rem;padding:0.35rem 0.7rem">Refresh</button>
+        </div>
+        <div id="log-list" class="operator-log-list"></div>
+      </section>
+    </section>
+
+    <!-- ═══════ SETTINGS TAB ═══════ -->
+    <section class="operator-panel" id="panel-settings" role="tabpanel" hidden>
+      <div class="operator-grid">
+        <section class="operator-card">
+          <h2>Security</h2>
+          <label class="operator-setting">
+            <input type="checkbox" id="setting-localhost-only">
+            <span>Restrict access to localhost only</span>
+          </label>
+          <a href="{{ url_for('operator_bp.change_password') }}" class="operator-btn operator-btn-outline" style="display:inline-block;margin-top:0.75rem;font-size:0.78rem;padding:0.35rem 0.7rem;text-decoration:none">Change Password</a>
+        </section>
+        <section class="operator-card">
+          <h2>API Credentials</h2>
+          <div class="operator-setting-row">
+            <span>Twitch Client ID</span>
+            <span id="setting-twitch-client" class="setting-status"></span>
+          </div>
+          <div class="operator-setting-row">
+            <span>Twitch Access Token</span>
+            <span id="setting-twitch-token" class="setting-status"></span>
+          </div>
+          <p style="font-size:0.75rem;color:var(--secondary-0);margin:0.75rem 0 0">Set via environment variables: <code>TWITCH_CLIENT_ID</code>, <code>TWITCH_ACCESS_TOKEN</code></p>
+        </section>
+        <section class="operator-card">
+          <h2>Index Management</h2>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <button id="btn-index-rebuild" class="operator-btn operator-btn-outline" style="font-size:0.78rem;padding:0.35rem 0.7rem">Rebuild Index</button>
+            <button id="btn-index-validate" class="operator-btn operator-btn-outline" style="font-size:0.78rem;padding:0.35rem 0.7rem">Validate Index</button>
+          </div>
+          <div id="index-result" style="margin-top:0.5rem;font-size:0.82rem" hidden></div>
+        </section>
+        <section class="operator-card">
+          <h2>Paths</h2>
+          <div class="operator-setting-row">
+            <span>Streamer</span>
+            <code id="setting-streamer-slug" style="font-size:0.78rem"></code>
+          </div>
+          <div class="operator-setting-row">
+            <span>Streamer Root</span>
+            <code id="setting-streamer-root" style="font-size:0.78rem;word-break:break-all"></code>
+          </div>
+          <div class="operator-setting-row">
+            <span>Persons Root</span>
+            <code id="setting-persons-root" style="font-size:0.78rem;word-break:break-all"></code>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='operator/operator.js') }}"></script>
+</body>
+</html>

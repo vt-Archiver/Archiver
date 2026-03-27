@@ -1,0 +1,123 @@
+<header class="site-header" id="site-header">
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="{{ url_for('index') }}" class="nav-logo">
+      <img id="nav-pfp-home" src="" alt="Home">
+    </a>
+
+    <a href="{{ url_for('browse') }}" class="nav-browse">Browse</a>
+    <a href="{{ url_for('coverage_page') }}" class="nav-browse">Coverage</a>
+
+    <!-- search bar (desktop) -->
+    <div class="nav-search">
+      <input id="navSearchInput" class="nav-search-input" type="text"
+             placeholder="Search archives…" aria-label="Search archives">
+    </div>
+
+    <ul class="nav-inline" id="navInline" role="menubar">
+      <li class="dropdown" role="none">
+        <div class="dropdown-header">
+          <a class="dropbtn dropbtn-link" href="{{ url_for('themes_page') }}">Themes</a>
+          <button class="dropbtn dropdown-toggle" aria-label="Open themes menu" aria-haspopup="true" aria-expanded="false">
+            <span class="nav-caret" aria-hidden="true">▼</span>
+          </button>
+        </div>
+        <ul class="dropdown-menu" id="themes-desktop" role="menu"></ul>
+      </li>
+      <li class="dropdown" role="none">
+        <div class="dropdown-header">
+          <a class="dropbtn dropbtn-link" href="{{ url_for('socials_page') }}">Socials</a>
+          <button class="dropbtn dropdown-toggle" aria-label="Open socials menu" aria-haspopup="true" aria-expanded="false">
+            <span class="nav-caret" aria-hidden="true">▼</span>
+          </button>
+        </div>
+        <ul class="dropdown-menu" id="socials-desktop" role="menu"></ul>
+      </li>
+      <li class="dropdown" role="none">
+        <div class="dropdown-header">
+          <a class="dropbtn dropbtn-link" href="{{ url_for('about_page') }}">About</a>
+          <button class="dropbtn dropdown-toggle" aria-label="Open about menu" aria-haspopup="true" aria-expanded="false">
+            <span class="nav-caret" aria-hidden="true">▼</span>
+          </button>
+        </div>
+        <ul class="dropdown-menu" role="menu">
+          <li class="dropdown-item" role="none"><a href="{{ url_for('about_page') }}#about-page" role="menuitem">About this page</a></li>
+          <li class="dropdown-item" role="none"><a href="{{ url_for('about_page') }}#about-streamer" role="menuitem">About the streamer</a></li>
+        </ul>
+      </li>
+      <li class="dropdown" role="none">
+        <div class="dropdown-header">
+          <a class="dropbtn dropbtn-link" href="{{ url_for('resources_page') }}">Resources</a>
+          <button class="dropbtn dropdown-toggle" aria-label="Open resources menu" aria-haspopup="true" aria-expanded="false">
+            <span class="nav-caret" aria-hidden="true">▼</span>
+          </button>
+        </div>
+        <ul class="dropdown-menu" id="resources-desktop" role="menu"></ul>
+      </li>
+    </ul>
+
+    <div class="spacer"></div>
+
+    {% if operator_enabled %}
+    <a href="{{ url_for('operator_bp.dashboard') }}" class="nav-operator-link" title="Operator Console">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+    </a>
+    {% endif %}
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" aria-pressed="false">
+      <span id="themeIcon">☀</span>
+    </button>
+    <button id="burgerBtn" class="burger" aria-label="Open menu" aria-expanded="false">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+  </nav>
+
+  <!-- mobile slide-down panel -->
+  <div class="nav-panel" id="navPanel" role="navigation" aria-label="Mobile navigation">
+    <!-- search bar (mobile) -->
+    <div class="nav-search nav-search-mobile">
+      <input id="navSearchInputMobile" class="nav-search-input" type="text"
+             placeholder="Search archives…" aria-label="Search archives">
+    </div>
+
+    <ul class="nav-panel-list">
+      <li class="dropdown" role="none">
+        <div class="dropdown-header">
+          <a class="dropbtn dropbtn-link" href="{{ url_for('themes_page') }}">Themes</a>
+          <button class="dropbtn dropdown-toggle" aria-label="Open themes menu" aria-haspopup="true" aria-expanded="false">
+            <span class="nav-caret" aria-hidden="true">▼</span>
+          </button>
+        </div>
+        <ul class="dropdown-menu" id="themes-mobile" role="menu"></ul>
+      </li>
+      <li class="dropdown" role="none">
+        <div class="dropdown-header">
+          <a class="dropbtn dropbtn-link" href="{{ url_for('socials_page') }}">Socials</a>
+          <button class="dropbtn dropdown-toggle" aria-label="Open socials menu" aria-haspopup="true" aria-expanded="false">
+            <span class="nav-caret" aria-hidden="true">▼</span>
+          </button>
+        </div>
+        <ul class="dropdown-menu" id="socials-mobile" role="menu"></ul>
+      </li>
+      <li class="dropdown" role="none">
+        <div class="dropdown-header">
+          <a class="dropbtn dropbtn-link" href="{{ url_for('about_page') }}">About</a>
+          <button class="dropbtn dropdown-toggle" aria-label="Open about menu" aria-haspopup="true" aria-expanded="false">
+            <span class="nav-caret" aria-hidden="true">▼</span>
+          </button>
+        </div>
+        <ul class="dropdown-menu" role="menu">
+          <li class="dropdown-item" role="none"><a href="{{ url_for('about_page') }}#about-page" role="menuitem">About this page</a></li>
+          <li class="dropdown-item" role="none"><a href="{{ url_for('about_page') }}#about-streamer" role="menuitem">About the streamer</a></li>
+        </ul>
+      </li>
+      <li class="dropdown" role="none">
+        <div class="dropdown-header">
+          <a class="dropbtn dropbtn-link" href="{{ url_for('resources_page') }}">Resources</a>
+          <button class="dropbtn dropdown-toggle" aria-label="Open resources menu" aria-haspopup="true" aria-expanded="false">
+            <span class="nav-caret" aria-hidden="true">▼</span>
+          </button>
+        </div>
+        <ul class="dropdown-menu" id="resources-mobile" role="menu"></ul>
+      </li>
+    </ul>
+  </div>
+</header>

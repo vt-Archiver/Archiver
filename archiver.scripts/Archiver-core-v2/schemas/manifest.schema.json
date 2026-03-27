@@ -1,0 +1,559 @@
+{
+  "$defs": {
+    "ArtifactInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_key": {
+          "title": "Artifact Key",
+          "type": "string"
+        },
+        "artifact_kind": {
+          "$ref": "#/$defs/ArtifactKind"
+        },
+        "byte_size": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Byte Size"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Created At"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duration Seconds"
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Height"
+        },
+        "mime_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mime Type"
+        },
+        "relative_path": {
+          "title": "Relative Path",
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Role"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sha256"
+        },
+        "sort_order": {
+          "title": "Sort Order",
+          "type": "integer"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Width"
+        }
+      },
+      "required": [
+        "artifact_key",
+        "artifact_kind",
+        "relative_path",
+        "mime_type",
+        "byte_size",
+        "sha256",
+        "width",
+        "height",
+        "duration_seconds",
+        "sort_order",
+        "created_at",
+        "role"
+      ],
+      "title": "ArtifactInfo",
+      "type": "object"
+    },
+    "ArtifactKind": {
+      "enum": [
+        "manifest_json",
+        "events_json",
+        "chat_sqlite",
+        "source_video",
+        "playback_video",
+        "hls_playlist",
+        "hls_segment",
+        "thumbnail_main",
+        "thumbnail_aux",
+        "description_text",
+        "subtitle_text",
+        "intro_video",
+        "raw_capture",
+        "transcript_text"
+      ],
+      "title": "ArtifactKind",
+      "type": "string"
+    },
+    "ContentInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "ContentInfo",
+      "type": "object"
+    },
+    "LegacyInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "legacy_contract": {
+          "title": "Legacy Contract",
+          "type": "string"
+        },
+        "legacy_folder_relpath": {
+          "title": "Legacy Folder Relpath",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "legacy_contract",
+        "legacy_folder_relpath"
+      ],
+      "title": "LegacyInfo",
+      "type": "object"
+    },
+    "MediaKind": {
+      "enum": [
+        "vod",
+        "livestream",
+        "clip",
+        "video",
+        "short"
+      ],
+      "title": "MediaKind",
+      "type": "string"
+    },
+    "NamingInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "folder_name": {
+          "title": "Folder Name",
+          "type": "string"
+        },
+        "folder_timestamp": {
+          "title": "Folder Timestamp",
+          "type": "string"
+        },
+        "title_slug": {
+          "title": "Title Slug",
+          "type": "string"
+        }
+      },
+      "required": [
+        "folder_timestamp",
+        "folder_name",
+        "title_slug"
+      ],
+      "title": "NamingInfo",
+      "type": "object"
+    },
+    "NativeIngestStatus": {
+      "enum": [
+        "complete",
+        "partial",
+        "failed",
+        "in_progress"
+      ],
+      "title": "NativeIngestStatus",
+      "type": "string"
+    },
+    "Platform": {
+      "enum": [
+        "twitch",
+        "youtube"
+      ],
+      "title": "Platform",
+      "type": "string"
+    },
+    "SourceInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "canonical_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Canonical Url"
+        },
+        "channel_display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Channel Display Name"
+        },
+        "channel_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Channel Id"
+        },
+        "channel_login": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Channel Login"
+        },
+        "kind": {
+          "$ref": "#/$defs/MediaKind"
+        },
+        "platform": {
+          "$ref": "#/$defs/Platform"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Url"
+        }
+      },
+      "required": [
+        "platform",
+        "kind",
+        "source_id",
+        "source_url",
+        "canonical_url"
+      ],
+      "title": "SourceInfo",
+      "type": "object"
+    },
+    "StatusInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "has_chat": {
+          "title": "Has Chat",
+          "type": "boolean"
+        },
+        "has_hls": {
+          "title": "Has Hls",
+          "type": "boolean"
+        },
+        "ingest_status": {
+          "$ref": "#/$defs/NativeIngestStatus"
+        },
+        "is_live_source": {
+          "title": "Is Live Source",
+          "type": "boolean"
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility"
+        }
+      },
+      "required": [
+        "ingest_status",
+        "visibility",
+        "has_chat",
+        "has_hls",
+        "is_live_source"
+      ],
+      "title": "StatusInfo",
+      "type": "object"
+    },
+    "StreamerInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "display_name": {
+          "title": "Display Name",
+          "type": "string"
+        },
+        "slug": {
+          "title": "Slug",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug",
+        "display_name"
+      ],
+      "title": "StreamerInfo",
+      "type": "object"
+    },
+    "TimingInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "archived_at": {
+          "title": "Archived At",
+          "type": "string"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duration Seconds"
+        },
+        "ended_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ended At"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published At"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Started At"
+        }
+      },
+      "required": [
+        "archived_at",
+        "duration_seconds"
+      ],
+      "title": "TimingInfo",
+      "type": "object"
+    },
+    "Visibility": {
+      "enum": [
+        "public",
+        "unlisted",
+        "private",
+        "subscriber_only",
+        "unknown"
+      ],
+      "title": "Visibility",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "artifacts": {
+      "items": {
+        "$ref": "#/$defs/ArtifactInfo"
+      },
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "content": {
+      "$ref": "#/$defs/ContentInfo"
+    },
+    "extra": {
+      "additionalProperties": true,
+      "title": "Extra",
+      "type": "object"
+    },
+    "legacy": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LegacyInfo"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "manifest_type": {
+      "title": "Manifest Type",
+      "type": "string"
+    },
+    "media_key": {
+      "title": "Media Key",
+      "type": "string"
+    },
+    "naming": {
+      "$ref": "#/$defs/NamingInfo"
+    },
+    "record_origin": {
+      "title": "Record Origin",
+      "type": "string"
+    },
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceInfo"
+    },
+    "status": {
+      "$ref": "#/$defs/StatusInfo"
+    },
+    "streamer": {
+      "$ref": "#/$defs/StreamerInfo"
+    },
+    "timing": {
+      "$ref": "#/$defs/TimingInfo"
+    }
+  },
+  "required": [
+    "schema_version",
+    "manifest_type",
+    "record_origin",
+    "media_key",
+    "streamer",
+    "source",
+    "naming",
+    "content",
+    "timing",
+    "status",
+    "artifacts",
+    "legacy",
+    "extra"
+  ],
+  "title": "ManifestV2",
+  "type": "object"
+}

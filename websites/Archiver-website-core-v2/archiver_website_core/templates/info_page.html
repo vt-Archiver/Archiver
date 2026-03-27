@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MM/A - {{ page_title }}</title>
+  {% if favicon_svg_url %}<link rel="icon" type="image/svg+xml" href="{{ favicon_svg_url }}">{% endif %}
+  {% if favicon_png_url %}<link rel="icon" type="image/png" href="{{ favicon_png_url }}">{% endif %}
+  <link rel="shortcut icon" href="{{ favicon_shortcut_url }}">
+  {% if apple_touch_icon_url %}<link rel="apple-touch-icon" href="{{ apple_touch_icon_url }}">{% endif %}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='nav/nav-styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/scrollbars.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='info/info.css') }}">
+</head>
+
+<body class="page-with-nav">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="header-container"></div>
+
+  <main id="main-content" class="main-content info-main">
+    <section class="info-heading">
+      <p class="info-kicker">Archive Guide</p>
+      <h1 class="info-title">{{ page_title }}</h1>
+      <p class="info-subtitle">{{ page_intro }}</p>
+    </section>
+
+    {% if cards %}
+      <section class="info-grid">
+        {% for card in cards %}
+          <article class="info-card" {% if card.get('id') %}id="{{ card.get('id') }}"{% endif %}>
+            {% if card.get('eyebrow') %}
+              <p class="info-card-eyebrow">{{ card.get('eyebrow') }}</p>
+            {% endif %}
+            <h2 class="info-card-title">{{ card.get('title') }}</h2>
+            {% if card.get('body') %}
+              <p class="info-card-body">{{ card.get('body') }}</p>
+            {% endif %}
+
+            {% if card.get('items') %}
+              <ul class="info-card-list">
+                {% for item in card.get('items') %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+
+            {% if card.get('swatch_rows') %}
+              <div class="info-swatch-group">
+                {% for row in card.get('swatch_rows') %}
+                  <div class="info-swatch-row">
+                    <span class="info-swatch-label">{{ row.get('label') }}</span>
+                    <div class="info-swatches">
+                      {% for color in row.get('colors') %}
+                        <span class="info-swatch" style="--swatch-color: {{ color }};" title="{{ color }}"></span>
+                      {% endfor %}
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            {% if card.get('link_url') %}
+              <a class="info-card-link" href="{{ card.get('link_url') }}" {% if card.get('link_target') %}target="{{ card.get('link_target') }}"{% endif %}>
+                {{ card.get('link_label') or "Open" }}
+              </a>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </section>
+    {% else %}
+      <section class="info-empty">
+        <p>{{ empty_message }}</p>
+      </section>
+    {% endif %}
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script>
+    const partialUrls = {
+      nav: "{{ url_for('partial_nav') }}",
+      footer: "{{ url_for('partial_footer') }}"
+    };
+  </script>
+
+  <script src="{{ url_for('static', filename='js/loadPartials.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  <script src="{{ url_for('static', filename='nav/nav-script.js') }}"></script>
+</body>
+</html>

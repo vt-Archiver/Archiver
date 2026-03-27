@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MM/A - Operator Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='operator/operator.css') }}">
+</head>
+<body class="operator-page">
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  <main class="operator-shell" style="max-width:400px;margin:15vh auto;padding:2rem">
+    <h1 style="font-size:1.3rem;margin:0 0 0.5rem">Operator Login</h1>
+    <p style="font-size:0.85rem;color:var(--secondary-0);margin:0 0 1.5rem">Enter the operator key to access the console.</p>
+    {% if error %}<p style="color:var(--color-exclude,#e57373);font-size:0.85rem;margin:0 0 1rem">{{ error }}</p>{% endif %}
+    <form method="post">
+      <input type="password" name="key" placeholder="Operator key" autofocus
+             style="width:100%;box-sizing:border-box;padding:0.5rem 0.75rem;border:1.5px solid var(--secondary-0,#555);border-radius:var(--radius-default,6px);background:transparent;color:var(--text-color);font-family:var(--font-family,inherit);font-size:0.9rem;margin-bottom:1rem;outline:none">
+      <button type="submit" class="operator-btn" style="width:100%">Login</button>
+    </form>
+  </main>
+</body>
+</html>

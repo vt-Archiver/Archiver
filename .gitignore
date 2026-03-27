@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+.venv/
+venv/
+*.whl
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Binary dependencies (downloaded, not source)
+.dependencies/
+*.exe
+*.dll
+
+# Archive data (user-specific, not committed)
+persons/
+
+# Cache files
+.cache/
+
+# Source maps (debug-only, large)
+*.map
+
+# Swagger redundant bundles (only swagger-ui-bundle.js is used)
+swagger-ui-es-bundle*.js
+
+# Environment
+.env
+*.env.local
+
+# Generated / runtime
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+
+# Misc non-source files
+*.reg
+
+# Stray images in root (personal files, not project assets)
+/*.png
+/*.jpg
+
+# Internal dev notes (not for public repo)
+AGENTS.md
+MIGRATION.md
+tree.md
+
+# Profile README reference (copy to .github repo, don't commit here)
+.github-profile-README.md
+
+# Internal dev artifacts
+_review_holding/
+other.scripts/
+LEGACY_STATUS.md
+
+# Testing fixtures / golden data (large, local-only)
+testing/
+
+# Generated per-site launchers
+start-*.bat
+start-*.sh
+
+# Unused swagger-ui scaffold file
+websites/Archiver-website-core-v2/archiver_website_core/static/swagger/swagger-initializer.js

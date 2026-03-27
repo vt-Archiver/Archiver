@@ -1,0 +1,28 @@
+{
+  "site_name": "Streamer Archive",
+  "streamer_slug": "StreamerName",
+  "api_base_url": "/api",
+  "streamer": {
+    "name": "Streamer Name",
+    "socials": {},
+    "language": [],
+    "pfp_url": ""
+  },
+  "resources": {},
+  "branding": {
+    "fonts": {
+      "stylesheets": [],
+      "body": "",
+      "display": "",
+      "mono": ""
+    },
+    "landing": {
+      "kicker": "",
+      "asset_url": "",
+      "asset_alt": "",
+      "badge_labels": [],
+      "meta_bits": []
+    }
+  },
+  "themes": []
+}

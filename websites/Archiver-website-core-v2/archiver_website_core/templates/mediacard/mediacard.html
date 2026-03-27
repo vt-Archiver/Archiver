@@ -1,0 +1,25 @@
+<article class="card-item" data-id="{{id}}" data-type="{{type}}" tabindex="0" role="link" aria-label="{{title}}">
+  <div class="card-thumb-wrap">
+    <img class="card-thumb" src="{{thumbnail}}" alt="" loading="lazy">
+    <span class="card-type-badge">{{type_label}}</span>
+    <span class="card-duration">{{duration_fmt}}</span>
+    <span class="card-chat-badge" aria-label="Has chat replay">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+    </span>
+  </div>
+
+  <div class="card-body">
+    <h3 class="card-title">{{title}}</h3>
+    <p class="card-meta">{{platform_label}} · {{date}}</p>
+    <div class="card-tags"></div>
+  </div>
+
+  <div class="card-menu-wrap">
+    <button class="card-menu-btn" aria-label="More options" aria-haspopup="menu">&#8942;</button>
+    <div class="card-menu-dropdown" role="menu">
+      <button class="card-menu-item" role="menuitem">Watch Later</button>
+      <button class="card-menu-item" role="menuitem">Share</button>
+      <button class="card-menu-item" role="menuitem">Download</button>
+    </div>
+  </div>
+</article>

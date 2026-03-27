@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MM/A - Home</title>
+  {% if favicon_svg_url %}<link rel="icon" type="image/svg+xml" href="{{ favicon_svg_url }}">{% endif %}
+  {% if favicon_png_url %}<link rel="icon" type="image/png" href="{{ favicon_png_url }}">{% endif %}
+  <link rel="shortcut icon" href="{{ favicon_shortcut_url }}">
+  {% if apple_touch_icon_url %}<link rel="apple-touch-icon" href="{{ apple_touch_icon_url }}">{% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='nav/nav-styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/scrollbars.css') }}">
+</head>
+<body class="nav-hide-on-load" data-archiver-fetch-data="false">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div id="header-container"></div>
+
+  <main class="main-content landing-main" id="main-content">
+    <section class="hero" id="hero">
+      <div class="hero-visual" id="hero-visual">
+        <div class="hero-motion-stage" id="hero-motion-stage" aria-hidden="true">
+          <div class="hero-frame"></div>
+          <div class="hero-corner hero-corner-tl"></div>
+          <div class="hero-corner hero-corner-tr"></div>
+          <div class="hero-corner hero-corner-bl"></div>
+          <div class="hero-corner hero-corner-br"></div>
+          <div class="hero-trail hero-trail-x hero-trail-left"></div>
+          <div class="hero-trail hero-trail-y hero-trail-top"></div>
+          <div class="hero-trail hero-trail-x hero-trail-right"></div>
+          <div class="hero-trail hero-trail-y hero-trail-bottom"></div>
+          <div class="hero-mark-layer" id="hero-mark-layer"></div>
+        </div>
+        <div class="hero-asset-shell" id="hero-asset-shell" aria-hidden="true" hidden>
+          <img class="hero-asset" id="hero-asset" src="" alt="">
+        </div>
+        <div class="hero-badge-layer" id="hero-badge-layer" aria-hidden="true"></div>
+        <div class="hero-nail" id="hero-nail" aria-hidden="true">
+          <img class="hero-nail-art" id="hero-nail-art" src="" alt="">
+        </div>
+        <img class="pfp" id="streamer-pfp" src="" alt="">
+      </div>
+      <div class="hero-copy">
+        <p class="hero-kicker" id="hero-kicker" hidden></p>
+        <h1 id="hero-title">Welcome to Michi Mochievee's Archive</h1>
+        <p class="tagline">
+        An archive of VODs, videos, and clips from Michi's streams.
+        </p>
+        <div class="hero-meta" id="hero-meta" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script>
+    const partialUrls = {
+      nav: "{{ url_for('partial_nav') }}",
+      mediacard: "{{ url_for('partial_mediacard') }}",
+      footer: "{{ url_for('partial_footer') }}"
+    };
+  </script>
+
+  <script src="{{ url_for('static', filename='js/loadPartials.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/page-transitions.js') }}"></script>
+  <script src="{{ url_for('static', filename='nav/nav-script.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/landing-scene.js') }}"></script>
+</body>
+</html>

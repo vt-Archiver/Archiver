@@ -1,0 +1,208 @@
+{
+    "site_name": "Michi Mochievee Archive",
+    "streamer_slug": "MichiMochievee",
+    "api_base_url": "/api",
+    "streamer": {
+        "name": "Michi Mochievee",
+        "socials": {
+          "twitch": "https://www.twitch.tv/michimochievee",
+          "twitter": "https://x.com/MichiMochievee",
+          "bluesky": "https://bsky.app/profile/michimochievee.vshojo.com",
+          "mastodon": "",
+          "youtube": {
+              "id": "UCnS5IYNyGKOti9cFlK5SefQ",
+              "name": "MichiMochievee",
+              "url_id": "https://www.youtube.com/channel/UCnS5IYNyGKOti9cFlK5SefQ",
+              "url_name": "https://www.youtube.com/@MichiMochievee"
+          },
+          "discord": "https://discord.gg/Michi4Skin",
+          "tiktok": "https://www.tiktok.com/@michimochievee"
+        },
+        "language": [ "en", "id" ],
+        "pfp_url": "https://pbs.twimg.com/profile_images/1962226761695129600/ShyRd9Wn_400x400.jpg",
+        "pfp_source_url": "https://pbs.twimg.com/profile_images/1962226761695129600/ShyRd9Wn_400x400.jpg",
+        "pfp_url_correct_but_should_be_left_temporarily_unavalible": "https://avatars.githubusercontent.com/u/9919?s=280&v=4"
+    },
+    "resources": {
+      "michinomicon": "https://sites.google.com/view/michinomicon",
+      "michi_mochievee_archive_project": "https://sites.google.com/view/michi-mochievee-archive",
+      "api_docs": "/swagger/index.html"
+    },
+    "about": {
+      "page_intro": "Context around the archive itself, Michi as the streamer, the permissions language, and other places the community has preserved material.",
+      "archive_summary": "This archive is meant to keep Michi Mochievee material searchable and watchable across formats, with browse, playback, chat replay, and reference material in one place.",
+      "page_notes": [
+        "The v2 site stays thin per streamer while most logic lives in the shared website core.",
+        "The long-term goal is to make the archive easier to search than a plain folder dump, with better browse tools and richer metadata."
+      ],
+      "streamer_summary": "Michi Mochievee is the focus of this archive. The site aims to collect streams, VODs, clips, and related material in one place while leaving room for community context and future archival work.",
+      "streamer_notes": [
+        "This page is currently centered on Michi Mochievee as an independent creator.",
+        "The archive UI is intentionally built so that other streamer sites can reuse the same shared core with different content and branding."
+      ],
+      "permissions_summary": "This archive is community-run, and it tries to be clear about the difference between archival access and ownership.",
+      "permissions_notes": [
+        "Archive operation and curation are separate from ownership of the source material.",
+        "Third-party clips, music, games, and other appearances can involve additional rights holders beyond the streamer."
+      ],
+      "archive_sources_summary": "This site is not the only place preserving Michi-related material. These other archives are worth knowing about, even when they overlap or cover different periods.",
+      "archive_sources": [
+        {
+          "label": "Lexicon Archive",
+          "url": "https://www.youtube.com/@Lexicon_Archive",
+          "note": "Community archive channel with long-form preservation focus."
+        },
+        {
+          "label": "MichiMochieveeVOD",
+          "url": "https://www.youtube.com/@MichiMochieveeVOD",
+          "note": "VOD-focused archive source for Michi material."
+        },
+        {
+          "label": "MichiMochieveeTwitchArchiveuno",
+          "url": "https://www.youtube.com/@MichiMochieveeTwitchArchiveuno",
+          "note": "Another community-preserved source for Twitch-side archive coverage."
+        },
+        {
+          "label": "ScamberDVR",
+          "url": "https://www.youtube.com/@ScamberDVR",
+          "note": "Additional archival channel that may cover moments or material this site does not."
+        }
+      ]
+    },
+    "branding": {
+      "fonts": {
+        "stylesheets": [
+          "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+        ],
+        "body": "'Manrope', 'Inter', sans-serif",
+        "display": "'Space Grotesk', 'Manrope', sans-serif"
+      },
+      "landing": {
+        "kicker": "Creator archive",
+        "asset_url": "/site-assets/landing-motif.svg",
+        "asset_alt": "Michi archive eye",
+        "title_link": {
+          "match_text": "Michi Mochievee's",
+          "href": "/mika-melatika",
+          "title": "Mika Melatika archive",
+          "hover_label": "Mika Melatika archive"
+        },
+        "badge_labels": ["Streams", "VODs", "Clips", "Live Chat"],
+        "meta_bits": ["20 April 2024", "Independent", "Curated"],
+        "easter_egg": {
+          "target_index": 0,
+          "activation_clicks": 3,
+          "base_text": "20 April 2024",
+          "alt_text": "July 31 2021",
+          "typed_trigger": "mikamikamika",
+          "unlock_theme": "blood moon",
+          "nail_asset_url": "/site-assets/easter-nail-source.png",
+          "pfp_url": "/site-assets/easter-pfp.jpg"
+        },
+        "marks": [
+          { "top": "12%", "left": "10%", "delay_ms": 0 },
+          { "top": "18%", "right": "12%", "delay_ms": 850 },
+          { "top": "54%", "left": "4%", "delay_ms": 1500 },
+          { "top": "38%", "right": "6%", "delay_ms": 2200 },
+          { "bottom": "18%", "left": "14%", "delay_ms": 2900 },
+          { "bottom": "12%", "right": "8%", "delay_ms": 3500 }
+        ]
+      }
+    },
+    "themes": [
+      {
+        "name": "original",
+        "start_time_cet": "2024/04/20 06:00",
+        "start_time": 1713585600,
+        "dark": {
+          "primary": ["#262A35"],
+          "secondary": ["#A569C0"],
+          "highlight": ["#FCFEEF", "#FE2C38"]
+        },
+        "light": {
+          "primary": ["#FCFEEF"],
+          "secondary": ["#A569C0"],
+          "highlight": ["#262A35", "#FE2C38"]
+        }
+      },
+      {
+        "name": "summer",
+        "start_time_cet": "2024/09/21 06:00",
+        "start_time": 1726891200,
+        "dark": {
+          "primary": ["#424449"],
+          "secondary": ["#B37AD2"],
+          "highlight": [ "#BDC1ED", "#FFBB75"]
+        },
+        "light": {
+          "primary": ["#FFEAE6"],
+          "secondary": ["#FF68A6"],
+          "highlight": ["#424449", "#E34933"]
+        }
+      },
+      {
+        "name": "hotdog",
+        "start_time_cet": "2024/10/27 05:00",
+        "start_time": 1730001600,
+        "end_time": 1730606400,
+        "dark": {
+          "primary": ["#74338D"],
+          "secondary": ["#E59E4E"],
+          "highlight": ["#B0FF4A", "#FB0734"]
+        },
+        "light": {
+          "primary": ["#FEFAF0"],
+          "secondary": ["#E59E4E"],
+          "highlight": ["#74338D", "#8DB766"]
+        },
+        "note": "Meme model (only ~1 week)"
+      },
+      {
+        "name": "teen",
+        "start_time_cet": "2024/12/29 06:00",
+        "start_time": 1735448400,
+        "dark": {
+          "primary": ["#1E2021"],
+          "secondary": ["#6D5591"],
+          "highlight": ["#F7F4FC", "#FC9EC9"]
+        },
+        "light": {
+          "primary": ["#F9F3FA"],
+          "secondary": ["#A66AC0"],
+          "highlight": ["#1E2021", "#FB9BC5"]
+        }
+      },
+      {
+        "name": "bunny",
+        "start_time_cet": "2025/02/15 05:00",
+        "start_time": 1740248400,
+        "dark": {
+          "primary": ["#191521"],
+          "secondary": ["#43444F"],
+          "highlight": ["#E4E1E2", "#CD95E7"]
+        },
+        "light": {
+          "primary": ["#F7F6F9"],
+          "secondary": ["#789BCD"],
+          "highlight": ["#43444F", "#7494cc"]
+        }
+      },
+      {
+        "name": "blood moon",
+        "hidden": true,
+        "start_time": 0,
+        "dark": {
+          "primary": ["#120609", "#22070D"],
+          "secondary": ["#6A1B24", "#8B1F30"],
+          "highlight": ["#F3D7DC", "#C53548"]
+        },
+        "light": {
+          "primary": ["#F7EDEE", "#F3E4E6"],
+          "secondary": ["#A93A4D", "#8B1F30"],
+          "highlight": ["#1D0A0E", "#B41F34"]
+        },
+        "note": "Unlocked through the Mika Melatika hidden theme trigger."
+      }
+    ]
+  }
+  

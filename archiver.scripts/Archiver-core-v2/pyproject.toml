@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "archiver-core-v2"
+version = "0.1.0"
+description = "Contract-first core package for Archiver v2."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.10,<3",
+  "requests>=2.32,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<9",
+]
+
+[project.scripts]
+archiver-generate-schemas = "archiver_core.generate_schemas:main"
+archiver-core = "archiver_core.cli.main:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "integration: requires local sample archive data under persons/ and testing/",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["archiver_core"]

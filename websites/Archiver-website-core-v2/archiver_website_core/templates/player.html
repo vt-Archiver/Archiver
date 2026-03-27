@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MM/A - Player</title>
+
+  {% if favicon_svg_url %}<link rel="icon" type="image/svg+xml" href="{{ favicon_svg_url }}">{% endif %}
+  {% if favicon_png_url %}<link rel="icon" type="image/png" href="{{ favicon_png_url }}">{% endif %}
+  <link rel="shortcut icon" href="{{ favicon_shortcut_url }}">
+  {% if apple_touch_icon_url %}<link rel="apple-touch-icon" href="{{ apple_touch_icon_url }}">{% endif %}
+
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+  <!-- global styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='nav/nav-styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/scrollbars.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='mediacard/mediacard-styles.css') }}">
+
+  <!-- componentised player styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='player/player-styles-player.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='player/player-styles-chat.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='player/player-styles-browse.css') }}">
+
+  <!-- hls.js for browsers without native HLS support -->
+  <script src="https://unpkg.com/hls.js@latest"></script>
+</head>
+
+<body class="nav-hide-on-load initial-center">
+  <a class="skip-link" href="#stage">Skip to content</a>
+  <div id="header-container"></div>
+  <main id="stage">
+    <div id="primary-row-and-meta">
+      <div id="primary-row">
+        <div id="video-col">
+
+          <!--–––––––––––––– custom player shell ––––––––––––––-->
+          <div class="player-shell">
+            <video id="video-player" playsinline></video>
+
+            <div id="progress-wrap">
+              <div id="progress-bg"></div>
+              <div id="progress-buffer"></div>
+              <div id="progress-fill"><div id="progress-thumb"></div></div>
+            </div>
+
+            <div id="ctrl-bar">
+              <!-- LEFT SIDE -->
+
+              <div class="ctrl-left">
+                <!-- play / pause -->
+                <button id="btn-play" class="ctrl-btn" title="Play / Pause" aria-label="Play or pause">
+                  <span class="icon icon-play">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
+                      <path fill="currentColor"
+                            d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/>
+                    </svg>
+                    <svg class="alt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512">
+                      <path fill="currentColor"
+                            d="M48 64C21.5 64 0 85.5 0 112v288c0 26.5 21.5 48 48 48s48-21.5 48-48V112C96 85.5 74.5 64 48 64zm224 0c-26.5 0-48 21.5-48 48v288c0 26.5 21.5 48 48 48s48-21.5 48-48V112c0-26.5-21.5-48-48-48z"/>
+                    </svg>
+                  </span>
+                </button>
+
+                <!-- replay 10 -->
+                <button id="btn-back" class="ctrl-btn" title="Replay 10 s" aria-label="Replay 10 seconds">
+                  <svg width="1em" height="1em" viewBox="0 0 25 24" fill="none"
+                       xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13.6667 12.3333L9 7.66667M9 7.66667L13.6667 3M9 7.66667H18.3333C19.571 7.66667 20.758 8.15833 21.6332 9.0335C22.5083 9.90867 23 11.0957 23 12.3333C23 13.571 22.5083 14.758 21.6332 15.6332C20.758 16.5083 19.571 17 18.3333 17H16"
+                          stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                    <path d="M4.50426 14.2727V23H2.65909V16.0241H2.60795L0.609375 17.277V15.6406L2.76989 14.2727H4.50426ZM10.0004 23.1918C9.2674 23.1889 8.63672 23.0085 8.10831 22.6506C7.58274 22.2926 7.17791 21.7741 6.89382 21.0952C6.61257 20.4162 6.47337 19.5994 6.47621 18.6449C6.47621 17.6932 6.61683 16.8821 6.89808 16.2116C7.18217 15.5412 7.587 15.0312 8.11257 14.6818C8.64098 14.3295 9.27024 14.1534 10.0004 14.1534C10.7305 14.1534 11.3583 14.3295 11.8839 14.6818C12.4123 15.0341 12.8185 15.5455 13.1026 16.2159C13.3867 16.8835 13.5273 17.6932 13.5245 18.6449C13.5245 19.6023 13.3825 20.4205 13.0984 21.0994C12.8171 21.7784 12.4137 22.2969 11.8881 22.6548C11.3626 23.0128 10.7333 23.1918 10.0004 23.1918ZM10.0004 21.6619C10.5004 21.6619 10.8995 21.4105 11.1978 20.9077C11.4961 20.4048 11.6438 19.6506 11.641 18.6449C11.641 17.983 11.5728 17.4318 11.4364 16.9915C11.3029 16.5511 11.1126 16.2202 10.8654 15.9986C10.6211 15.777 10.3327 15.6662 10.0004 15.6662C9.5032 15.6662 9.10547 15.9148 8.80717 16.4119C8.50888 16.9091 8.35831 17.6534 8.35547 18.6449C8.35547 19.3153 8.42223 19.875 8.55575 20.3239C8.69212 20.7699 8.88388 21.1051 9.13104 21.3295C9.3782 21.5511 9.66797 21.6619 10.0004 21.6619Z"
+                          fill="currentColor"/>
+                  </svg>
+                </button>
+
+                <!-- skip 10 -->
+                <button id="btn-fwd" class="ctrl-btn" title="Skip 10 s" aria-label="Skip 10 seconds">
+                  <svg width="1em" height="1em" viewBox="0 0 26 24" fill="none"
+                       xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11.3333 12.3333L16 7.66667M16 7.66667L11.3333 3M16 7.66667H6.66667C5.42899 7.66667 4.242 8.15833 3.36684 9.0335C2.49167 9.90867 2 11.0957 2 12.3333C2 13.571 2.49167 14.758 3.36684 15.6332C4.242 16.5083 5.42899 17 6.66667 17H9"
+                          stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                    <path d="M16.5043 14.2727V23H14.6591V16.0241H14.608L12.6094 17.277V15.6406L14.7699 14.2727H16.5043ZM22.0004 23.1918C21.2674 23.1889 20.6367 23.0085 20.1083 22.6506C19.5827 22.2926 19.1779 21.7741 18.8938 21.0952C18.6126 20.4162 18.4734 19.5994 18.4762 18.6449C18.4762 17.6932 18.6168 16.8821 18.8981 16.2116C19.1822 15.5412 19.587 15.0312 20.1126 14.6818C20.641 14.3295 21.2702 14.1534 22.0004 14.1534C22.7305 14.1534 23.3583 14.3295 23.8839 14.6818C24.4123 15.0341 24.8185 15.5455 25.1026 16.2159C25.3867 16.8835 25.5273 17.6932 25.5245 18.6449C25.5245 19.6023 25.3825 20.4205 25.0984 21.0994C24.8171 21.7784 24.4137 22.2969 23.8881 22.6548C23.3626 23.0128 22.7333 23.1918 22.0004 23.1918ZM22.0004 21.6619C22.5004 21.6619 22.8995 21.4105 23.1978 20.9077C23.4961 20.4048 23.6438 19.6506 23.641 18.6449C23.641 17.983 23.5728 17.4318 23.4364 16.9915C23.3029 16.5511 23.1126 16.2202 22.8654 15.9986C22.6211 15.777 22.3327 15.6662 22.0004 15.6662C21.5032 15.6662 21.1055 15.9148 20.8072 16.4119C20.5089 16.9091 20.3583 17.6534 20.3555 18.6449C20.3555 19.3153 20.4222 19.875 20.5558 20.3239C20.6921 20.7699 20.8839 21.1051 21.131 21.3295C21.3782 21.5511 21.668 21.6619 22.0004 21.6619Z"
+                          fill="currentColor"/>
+                  </svg>
+                </button>
+
+                <!-- volume -->
+                <div class="vol-wrap">
+                  <button id="btn-vol" class="ctrl-btn" title="Mute / Unmute" aria-label="Mute or unmute">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+                      <path fill="currentColor"
+                            d="M533.6 32.5C598.5 85.3 640 165.8 640 256s-41.5 170.8-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64V448c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352H64c-35.3 0-64-28.7-64-64V224c0-35.3 28.7-64 64-64h67.8L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"/>
+                    </svg>
+                  </button>
+                  <input id="vol-range" type="range">
+                </div>
+              </div>
+
+              <!-- RIGHT SIDE -->
+              <div class="ctrl-right">
+
+                <!-- time pill -->
+                <span id="current-time">00:00</span>
+
+                <!-- Settings -->
+                <button id="btn-set" class="ctrl-btn" title="Settings" aria-label="Player settings">
+                  <svg fill="currentColor" viewBox="0 0 48.4 48.4" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M48.4 24.2c0-1.8-1.3-3.7-2.9-4.3s-3.2-2-3.6-3.1c-.4-1.1-.3-3.2.4-4.7.7-1.5.3-3.8-1-5.1-1.3-1.3-3.6-1.7-5.1-1-1.5.7-3.6.9-4.7.4-1.1-.5-2.5-2-3-3.6C27.9 1.3 26 0 24.2 0c-1.8 0-3.7 1.3-4.3 2.9-.6 1.6-2 3.2-3.1 3.6-1.1.5-3.2.3-4.7-.4-1.5-.7-3.8-.3-5.1 1-1.3 1.3-1.7 3.6-1 5.1.7 1.5.8 3.6.4 4.7-.5 1.1-2 2.5-3.6 3-1.6.6-2.9 2.5-2.9 4.3s1.3 3.7 2.9 4.3c1.6.6 3.2 2 3.6 3.1.5 1.1.3 3.2-.4 4.7-.7 1.5-.3 3.8 1 5.1 1.3 1.3 3.6 1.7 5.1 1 1.5-.7 3.6-.9 4.7-.4 1.1.5 2.5 2 3.1 3.6.6 1.6 2.5 2.9 4.3 2.9 1.8 0 3.7-1.3 4.3-2.9.6-1.6 2-3.2 3.1-3.6 1.1-.5 3.2-.3 4.7.4 1.5.7 3.8.3 5.1-1 1.3-1.3 1.7-3.6 1-5.1-.7-1.5-.9-3.6-.4-4.7.5-1.1 2-2.5 3.6-3.1 1.6-.6 2.9-2.5 2.9-4.3z"/>
+                  </svg>
+                </button>
+
+                <!-- theatre -->
+                <button id="btn-theatre" class="ctrl-btn" title="Theatre mode" aria-label="Theatre mode">
+                  <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none"
+                       xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M3 4C1.34315 4 0 5.34314 0 7V13.9496C0 15.6065 1.34315 16.9496 3 16.9496H5.86645V14.9496H3C2.44772 14.9496 2 14.5019 2 13.9496V7C2 6.44771 2.44771 6 3 6H16.0327C16.585 6 17.0327 6.44772 17.0327 7V9.86645H19.0327V7C19.0327 5.34315 17.6896 4 16.0327 4H3Z"
+                          fill="currentColor"/>
+                    <rect x="5.89929" y="10.5444" width="17" height="10" rx="2"
+                          stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </button>
+
+                <!-- fullscreen -->
+                <button id="btn-full" class="ctrl-btn" title="Fullscreen" aria-label="Fullscreen">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                    <path fill="currentColor"
+                          d="M32 32C14.3 32 0 46.3 0 64v96c0 17.7 14.3 32 32 32s32-14.3 32-32V96h64c17.7 0 32-14.3 32-32S145.7 32 128 32H32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7 14.3 32 32 32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H64V352zM320 32c-17.7 0-32 21.5-32 48s14.3 48 32 48h64v64c0 17.7 14.3 32 32 32s32-14.3 32-32V64c0-26.5-14.3-48-32-48H320zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v64H320c-17.7 0-32 21.5-32 48s14.3 48 32 48h96c17.7 0 32-14.3 32-32V352z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- SETTINGS POP-OUT -->
+            <div id="settings-panel" class="settings-panel">
+              <div class="settings-tabs">
+                <button class="settings-tab selected" data-pane="pane-speed">
+                  Playback speed
+                </button>
+              </div>
+              <div class="settings-content">
+                <!-- SPEED PANE -->
+                <div id="pane-speed" class="settings-pane selected">
+                  <button class="speed-btn" data-speed="2">2×</button>
+                  <button class="speed-btn" data-speed="1.5">1.5×</button>
+                  <button class="speed-btn" data-speed="1.25">1.25×</button>
+                  <button class="speed-btn" data-speed="1">1×</button>
+                  <button class="speed-btn" data-speed="0.75">0.75×</button>
+                  <button class="speed-btn" data-speed="0.5">0.5×</button>
+                  <button class="speed-btn" data-speed="0.25">0.25×</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a id="back-to-results" class="back-link" href="/browse">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            Back to results
+          </a>
+
+          <!-- info section (inside video-col so chat extends alongside) -->
+          <div id="info-section">
+            <div id="info-skeleton" class="info-skeleton">
+              <div class="skeleton-line" style="width:60%;height:1.2rem;margin-bottom:0.5rem"></div>
+              <div class="skeleton-line" style="width:40%;height:0.7rem;margin-bottom:0.5rem"></div>
+              <div class="skeleton-line" style="width:30%;height:0.7rem"></div>
+            </div>
+            <h1 id="meta-title" class="info-title"></h1>
+
+            <div id="meta-tags" class="info-tags"></div>
+
+            <div class="info-stats">
+              <span id="meta-platform"></span><span class="dot">·</span>
+              <span id="meta-date"></span><span class="dot">·</span>
+              <span id="meta-duration"></span><span class="dot">·</span>
+              <span id="meta-views"></span>
+            </div>
+
+            <div class="info-actions">
+              <button class="info-action-btn" id="btn-share" title="Share">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                Share
+              </button>
+              <button class="info-action-btn" id="btn-download" title="Download">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download
+              </button>
+              <a class="info-action-btn" id="btn-source" title="View on original platform" target="_blank" rel="noopener" hidden>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Source
+              </a>
+            </div>
+
+            <div id="meta-description-wrap" class="info-description-wrap" hidden>
+              <div id="meta-description" class="info-description collapsed"></div>
+              <button id="btn-desc-toggle" class="info-desc-toggle" hidden>Show more</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- chat column -->
+        <div id="chat-col" class="chat-hidden" role="region" aria-label="Chat replay">
+          <div id="chat-header">Chat <button id="chat-toggle" aria-label="Toggle chat">⌄</button></div>
+          <div id="chat-scroll"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUGGESTIONS (always horizontal scroll) -->
+    <section id="suggestions">
+      <h3 class="sug-header">Up next</h3>
+      <div id="sug-scroll" class="sug-scroll"></div>
+    </section>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script>
+    const partialUrls = {
+      nav   : "{{ url_for('partial_nav') }}",
+      footer: "{{ url_for('partial_footer') }}"
+    };
+  </script>
+
+  <script src="{{ url_for('static', filename='js/loadPartials.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  <script src="{{ url_for('static', filename='nav/nav-script.js') }}"></script>
+
+  <script type="module"
+          src="{{ url_for('static', filename='player/player-script-main.js') }}"></script>
+</body>
+</html>

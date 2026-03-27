@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "archiver-emotes-v2"
+version = "0.1.0"
+description = "Thin emote wrapper over Archiver-core-v2."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[project.scripts]
+archiver-emotes-v2 = "archiver_emotes_v2:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["archiver_emotes_v2"]

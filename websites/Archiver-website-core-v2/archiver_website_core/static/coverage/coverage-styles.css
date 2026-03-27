@@ -1,0 +1,161 @@
+/* ── heading ──────────────────────────────────────────────── */
+.coverage-heading {
+  padding: var(--space-2xl, 3rem) 4% var(--space-md, 1rem);
+}
+.coverage-title {
+  font-size: 1.75rem;
+  font-family: var(--font-family-display, var(--font-family, inherit));
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+}
+.coverage-subtitle {
+  font-size: 0.88rem;
+  color: var(--secondary-0);
+  margin: 0;
+}
+
+/* ── stats row ────────────────────────────────────────────── */
+.coverage-stats {
+  display: flex;
+  gap: var(--space-xl, 2rem);
+  padding: 0 4% var(--space-lg, 1.5rem);
+  flex-wrap: wrap;
+}
+.coverage-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 70px;
+}
+.coverage-stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: var(--font-family-display, var(--font-family, inherit));
+  color: var(--highlight-1);
+  line-height: 1.2;
+}
+.coverage-stat-label {
+  font-size: 0.7rem;
+  color: var(--secondary-0);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── section titles ───────────────────────────────────────── */
+.coverage-section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 var(--space-sm, 0.5rem);
+  padding: 0 4%;
+}
+
+/* ── timeline heatmap ─────────────────────────────────────── */
+.coverage-timeline-section {
+  padding: 0 0 var(--space-lg, 1.5rem);
+}
+.coverage-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 4%;
+}
+.coverage-month {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: default;
+}
+.coverage-month-bar {
+  width: 28px;
+  min-height: 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  transition: background var(--transition-normal, 0.2s);
+}
+.coverage-month-bar.has-items {
+  background: var(--highlight-1);
+}
+.coverage-month-bar.has-items:hover {
+  filter: brightness(1.3);
+}
+.coverage-month-label {
+  font-size: 0.55rem;
+  color: var(--secondary-0);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  opacity: 0.6;
+}
+.coverage-month-tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--primary-0, #262A35);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-color);
+  font-size: 0.72rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-default, 6px);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-fast, 0.15s);
+  z-index: var(--z-dropdown, 100);
+}
+.coverage-month:hover .coverage-month-tooltip {
+  opacity: 1;
+}
+
+/* ── missing streams ──────────────────────────────────────── */
+.coverage-missing-section {
+  padding: 0 0 var(--space-xl, 2rem);
+}
+.coverage-missing-hint {
+  font-size: 0.85rem;
+  color: var(--secondary-0);
+  margin: 0 0 var(--space-sm, 0.5rem);
+  padding: 0 4%;
+}
+.coverage-missing-list {
+  padding: 0 4%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.coverage-missing-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm, 0.5rem);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-default, 6px);
+  font-size: 0.85rem;
+}
+.coverage-missing-date {
+  color: var(--secondary-0);
+  font-size: 0.78rem;
+  flex-shrink: 0;
+  min-width: 80px;
+}
+.coverage-missing-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.coverage-missing-duration {
+  color: var(--secondary-0);
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .coverage-stats { gap: var(--space-md, 1rem); }
+  .coverage-month-bar { width: 20px; }
+  .coverage-month-label { font-size: 0.5rem; height: 36px; }
+}

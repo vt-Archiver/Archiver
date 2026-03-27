@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "archiver-website-core-v2"
+version = "0.1.0"
+description = "Index-backed Flask website core for Archiver v2."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "Flask>=3.1,<4",
+  "pydantic>=2.10,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<9",
+]
+
+[project.scripts]
+archiver-website-core = "archiver_website_core.app_factory:main"
+
+[tool.pytest.ini_options]
+pythonpath = [".", "../../archiver.scripts/Archiver-core-v2"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.hatch.build.targets.wheel]
+packages = ["archiver_website_core"]

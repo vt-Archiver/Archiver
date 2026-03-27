@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "archiver-twitch-v2"
+version = "0.1.0"
+description = "Thin Twitch wrapper over Archiver-core-v2."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[project.scripts]
+archiver-twitch-v2 = "archiver_twitch_v2:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["archiver_twitch_v2"]

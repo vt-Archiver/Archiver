@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MM/A - Browse</title>
+
+  {% if favicon_svg_url %}<link rel="icon" type="image/svg+xml" href="{{ favicon_svg_url }}">{% endif %}
+  {% if favicon_png_url %}<link rel="icon" type="image/png" href="{{ favicon_png_url }}">{% endif %}
+  <link rel="shortcut icon" href="{{ favicon_shortcut_url }}">
+  {% if apple_touch_icon_url %}<link rel="apple-touch-icon" href="{{ apple_touch_icon_url }}">{% endif %}
+
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+  <!-- global styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='nav/nav-styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/scrollbars.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='mediacard/mediacard-styles.css') }}">
+
+  <!-- browse-page styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='browse/browse-styles-main.css') }}">
+</head>
+
+<body class="page-with-nav">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="header-container"></div>
+
+  <main id="main-content" class="main-content">
+
+    <!-- heading -->
+    <section class="browse-heading-section">
+      <div class="browse-hero-row">
+        <div class="browse-hero-text">
+          <h1 class="browse-page-title">Browse Archive</h1>
+          <p class="browse-subtitle" id="browseSubtitle">Explore the full collection of archived streams, videos, and clips.</p>
+        </div>
+        <div class="browse-hero-stats" id="browseHeroStats">
+          <div class="browse-stat">
+            <span class="browse-stat-value" id="statItems">—</span>
+            <span class="browse-stat-label">Items</span>
+          </div>
+          <div class="browse-stat">
+            <span class="browse-stat-value" id="statHours">—</span>
+            <span class="browse-stat-label">Hours</span>
+          </div>
+          <div class="browse-stat">
+            <span class="browse-stat-value" id="statTags">—</span>
+            <span class="browse-stat-label">Tags</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- search -->
+    <section class="browse-search-section">
+      <div class="browse-search-wrap">
+        <svg class="browse-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="browseSearch" class="browse-search-input"
+               placeholder="Search titles, tags…" autocomplete="off"
+               aria-label="Search the archive">
+        <button type="button" id="browseSearchClear" class="browse-search-clear" aria-label="Clear search" hidden>&times;</button>
+      </div>
+    </section>
+
+    <!-- controls bar: result count + sort + view + filters toggle -->
+    <section class="browse-controls-bar">
+      <span id="browseResultCount" class="browse-result-count" aria-live="polite"></span>
+      <div class="browse-controls-right">
+        <label for="browseSort" class="sr-only">Sort by</label>
+        <select id="browseSort" class="browse-sort-select">
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+          <option value="longest">Longest</option>
+          <option value="shortest">Shortest</option>
+        </select>
+        <div class="browse-view-toggle" role="radiogroup" aria-label="View mode">
+          <button type="button" class="view-toggle-btn active" data-view="grid" aria-pressed="true" aria-label="Grid view">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+          </button>
+          <button type="button" class="view-toggle-btn" data-view="list" aria-pressed="false" aria-label="List view">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="18" height="3" rx="1"/><rect x="3" y="10.5" width="18" height="3" rx="1"/><rect x="3" y="17" width="18" height="3" rx="1"/></svg>
+          </button>
+        </div>
+        <button type="button" id="browseFiltersToggle" class="browse-filters-toggle"
+                aria-expanded="false" aria-controls="browseFilterDrawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="20" y2="12"/><line x1="12" y1="18" x2="20" y2="18"/></svg>
+          Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- active filter chips (shown outside drawer for quick access) -->
+    <section id="browseActiveFilters" class="browse-active-filters" hidden>
+      <div id="activeFilterChips" class="active-filter-chips"></div>
+      <button type="button" id="clearAllFilters" class="clear-all-btn">Clear all</button>
+    </section>
+
+    <!-- filter drawer (all filters in one panel) -->
+    <section id="browseFilterDrawer" class="browse-filter-drawer drawer-closed">
+      <div class="filter-group filter-group-type">
+        <span class="filter-label">Type</span>
+        <div class="browse-type-bar" role="radiogroup" aria-label="Content type">
+          <button class="browse-type-chip active" data-type="all" aria-pressed="true">All <span class="chip-count"></span></button>
+          <button class="browse-type-chip" data-type="streams" aria-pressed="false">Streams <span class="chip-count"></span></button>
+          <button class="browse-type-chip" data-type="vods" aria-pressed="false">Videos <span class="chip-count"></span></button>
+          <button class="browse-type-chip" data-type="clips" aria-pressed="false">Clips <span class="chip-count"></span></button>
+        </div>
+      </div>
+      <div class="filter-group filter-group-tags">
+        <span class="filter-label">Tags</span>
+        <div id="browseTagBar" class="filter-tag-list"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Date range</span>
+        <div class="filter-date-range">
+          <input type="date" id="filterDateFrom" class="filter-date-input" aria-label="From date">
+          <span class="filter-date-sep">&ndash;</span>
+          <input type="date" id="filterDateTo" class="filter-date-input" aria-label="To date">
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Duration</span>
+        <div class="filter-duration-presets">
+          <button type="button" class="duration-preset" data-min="" data-max="300">Under 5 min</button>
+          <button type="button" class="duration-preset" data-min="300" data-max="1800">5 – 30 min</button>
+          <button type="button" class="duration-preset" data-min="1800" data-max="7200">30 min – 2 hr</button>
+          <button type="button" class="duration-preset" data-min="7200" data-max="">Over 2 hr</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Platform</span>
+        <div class="filter-platform-toggles">
+          <button type="button" class="platform-toggle active" data-platform="">All</button>
+          <button type="button" class="platform-toggle" data-platform="twitch">Twitch</button>
+          <button type="button" class="platform-toggle" data-platform="youtube">YouTube</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Chat replay</span>
+        <div class="filter-chat-toggles">
+          <button type="button" class="chat-toggle active" data-chat="">Any</button>
+          <button type="button" class="chat-toggle" data-chat="1">Yes</button>
+          <button type="button" class="chat-toggle" data-chat="0">No</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- result grid -->
+    <section id="browseGrid" class="browse-grid" aria-label="Browse results"></section>
+
+    <!-- loading skeletons -->
+    <section id="browseLoading" class="browse-loading" aria-hidden="true" hidden></section>
+
+    <!-- empty state -->
+    <section id="browseEmpty" class="browse-empty" hidden>
+      <p class="browse-empty-title">No results found</p>
+      <p class="browse-empty-hint">Try removing some filters or broadening your search.</p>
+      <button type="button" id="browseEmptyClear" class="browse-empty-clear">Clear all filters</button>
+    </section>
+
+    <!-- error state -->
+    <section id="browseError" class="browse-error" hidden>
+      <p class="browse-error-msg">Something went wrong loading results.</p>
+      <button type="button" id="browseErrorRetry" class="browse-error-retry">Retry</button>
+    </section>
+
+    <!-- load-more fallback + scroll sentinel -->
+    <button type="button" id="browseLoadMore" class="browse-load-more" hidden>Load more</button>
+    <div id="scrollSentinel"></div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script>
+    const partialUrls = {
+      nav   : "{{ url_for('partial_nav') }}",
+      footer: "{{ url_for('partial_footer') }}"
+    };
+  </script>
+
+  <!-- global bootstrap & nav -->
+  <script src="{{ url_for('static', filename='js/loadPartials.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/page-transitions.js') }}"></script>
+  <script src="{{ url_for('static', filename='nav/nav-script.js') }}"></script>
+
+  <!-- browse-page logic -->
+  <script type="module" src="{{ url_for('static', filename='browse/browse-script-main.js') }}"></script>
+</body>
+</html>

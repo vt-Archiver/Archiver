@@ -1,0 +1,252 @@
+:root {
+  --swagger-bg: var(--primary-0, #151922);
+  --swagger-surface: #1c212c;
+  --swagger-surface-strong: #242b39;
+  --swagger-border: var(--secondary-0, #43444f);
+  --swagger-text: var(--highlight-0, #e4e1e2);
+  --swagger-muted: #aab1c2;
+  --swagger-accent: var(--highlight-1, #cd95e7);
+  --swagger-code-bg: #0f131b;
+}
+
+html,
+body {
+  background: var(--swagger-bg);
+  color: var(--swagger-text);
+  color-scheme: dark;
+}
+
+.swagger-ui {
+  color: var(--swagger-text);
+}
+
+.swagger-ui .wrapper,
+.swagger-ui .scheme-container,
+.swagger-ui section.models,
+.swagger-ui .information-container.wrapper {
+  background: transparent;
+}
+
+.swagger-ui .topbar {
+  background-color: var(--swagger-bg) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.swagger-ui .topbar .topbar-wrapper a,
+.swagger-ui .topbar .download-url-wrapper label,
+.swagger-ui .topbar input[type="text"] {
+  color: var(--swagger-text) !important;
+}
+
+.swagger-ui .topbar input[type="text"] {
+  background: var(--swagger-surface);
+  border-color: var(--swagger-border);
+}
+
+.swagger-ui .info {
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.swagger-ui .info .title,
+.swagger-ui .info h2,
+.swagger-ui .info h3,
+.swagger-ui .opblock-tag,
+.swagger-ui section.models h4,
+.swagger-ui section.models h5,
+.swagger-ui .model-title,
+.swagger-ui .responses-inner h4,
+.swagger-ui .responses-inner h5 {
+  color: var(--swagger-accent);
+}
+
+.swagger-ui .info p,
+.swagger-ui .info li,
+.swagger-ui .info table,
+.swagger-ui .info a,
+.swagger-ui .renderedMarkdown p,
+.swagger-ui .renderedMarkdown code,
+.swagger-ui .response-col_links,
+.swagger-ui .tab li,
+.swagger-ui .parameter__name,
+.swagger-ui .parameter__type,
+.swagger-ui .parameter__in,
+.swagger-ui .response-col_status,
+.swagger-ui .response-col_description,
+.swagger-ui .response-col_description__inner p,
+.swagger-ui .model,
+.swagger-ui .model span,
+.swagger-ui .prop-type,
+.swagger-ui .prop-format,
+.swagger-ui label,
+.swagger-ui .markdown code,
+.swagger-ui .markdown p,
+.swagger-ui .markdown li,
+.swagger-ui table thead tr td,
+.swagger-ui table thead tr th,
+.swagger-ui table tbody tr td,
+.swagger-ui table tbody tr th,
+.swagger-ui .servers > label,
+.swagger-ui .servers-title {
+  color: var(--swagger-text);
+}
+
+.swagger-ui .info a:hover,
+.swagger-ui .renderedMarkdown a:hover,
+.swagger-ui .opblock-summary-path:hover,
+.swagger-ui a:hover {
+  color: var(--swagger-accent);
+}
+
+.swagger-ui .scheme-container {
+  box-shadow: none;
+}
+
+.swagger-ui .btn,
+.swagger-ui .dialog-ux .btn,
+.swagger-ui .authorize {
+  background-color: var(--swagger-accent) !important;
+  color: var(--swagger-bg) !important;
+  border: 1px solid var(--swagger-accent) !important;
+  box-shadow: none !important;
+}
+
+.swagger-ui .btn.cancel,
+.swagger-ui .dialog-ux .btn.cancel {
+  background: transparent !important;
+  color: var(--swagger-text) !important;
+  border-color: var(--swagger-border) !important;
+}
+
+.swagger-ui input[type="text"],
+.swagger-ui input[type="password"],
+.swagger-ui input[type="search"],
+.swagger-ui input[type="email"],
+.swagger-ui textarea,
+.swagger-ui select {
+  background: var(--swagger-surface);
+  color: var(--swagger-text);
+  border: 1px solid var(--swagger-border);
+}
+
+.swagger-ui input::placeholder,
+.swagger-ui textarea::placeholder {
+  color: var(--swagger-muted);
+}
+
+.swagger-ui .opblock-tag,
+.swagger-ui section.models {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.swagger-ui .opblock {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+.swagger-ui .opblock .opblock-summary {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.swagger-ui .opblock .opblock-summary-description,
+.swagger-ui .opblock .opblock-summary-path,
+.swagger-ui .opblock .opblock-summary-path__deprecated {
+  color: var(--swagger-text);
+}
+
+.swagger-ui .opblock.opblock-get {
+  background: rgba(97, 175, 254, 0.08);
+  border-color: rgba(97, 175, 254, 0.35);
+}
+
+.swagger-ui .opblock.opblock-get .opblock-summary {
+  background: rgba(97, 175, 254, 0.12);
+}
+
+.swagger-ui .opblock.opblock-post {
+  background: rgba(73, 204, 144, 0.08);
+  border-color: rgba(73, 204, 144, 0.35);
+}
+
+.swagger-ui .opblock.opblock-post .opblock-summary {
+  background: rgba(73, 204, 144, 0.12);
+}
+
+.swagger-ui .opblock.opblock-put {
+  background: rgba(252, 161, 48, 0.08);
+  border-color: rgba(252, 161, 48, 0.35);
+}
+
+.swagger-ui .opblock.opblock-put .opblock-summary {
+  background: rgba(252, 161, 48, 0.12);
+}
+
+.swagger-ui .opblock.opblock-patch {
+  background: rgba(80, 227, 194, 0.08);
+  border-color: rgba(80, 227, 194, 0.35);
+}
+
+.swagger-ui .opblock.opblock-patch .opblock-summary {
+  background: rgba(80, 227, 194, 0.12);
+}
+
+.swagger-ui .opblock.opblock-delete {
+  background: rgba(249, 62, 62, 0.08);
+  border-color: rgba(249, 62, 62, 0.35);
+}
+
+.swagger-ui .opblock.opblock-delete .opblock-summary {
+  background: rgba(249, 62, 62, 0.12);
+}
+
+.swagger-ui .responses-inner,
+.swagger-ui .response-col_description__inner,
+.swagger-ui .model-box,
+.swagger-ui .models,
+.swagger-ui .dialog-ux .modal-ux,
+.swagger-ui .dialog-ux .modal-ux-content,
+.swagger-ui .dialog-ux .modal-ux-header {
+  background: var(--swagger-surface);
+  color: var(--swagger-text);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.swagger-ui .dialog-ux .modal-ux-header h3 {
+  color: var(--swagger-text);
+}
+
+.swagger-ui .responses-table tbody tr td,
+.swagger-ui .responses-table thead tr th,
+.swagger-ui table tbody tr td,
+.swagger-ui table thead tr th {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.swagger-ui .highlight-code,
+.swagger-ui .microlight,
+.swagger-ui pre,
+.swagger-ui pre code,
+.swagger-ui .curl,
+.swagger-ui .curl-command {
+  background: var(--swagger-code-bg) !important;
+  color: var(--swagger-text) !important;
+}
+
+.swagger-ui .copy-to-clipboard,
+.swagger-ui .copy-to-clipboard:hover {
+  background: transparent;
+}
+
+.swagger-ui .copy-to-clipboard svg,
+.swagger-ui svg {
+  fill: currentColor;
+}
+
+@media (prefers-color-scheme: dark) {
+  html,
+  body {
+    background: var(--swagger-bg);
+  }
+}

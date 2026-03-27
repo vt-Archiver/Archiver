@@ -1,0 +1,401 @@
+/*  -------- core bar ---------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--primary-0);
+  height: 64px;
+  transform: translateY(-100%);
+  transition: transform .3s;
+  z-index: var(--z-fixed);
+}
+
+.site-header.visible {
+  transform: translateY(0);
+}
+
+.site-header.theatre-hidden {
+  transform: translateY(-100%) !important;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 var(--space-md, 1rem);
+  gap: var(--space-sm, 0.5rem);
+}
+
+.nav-logo img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  opacity: 0;
+  margin-left: -50px;
+  transition: opacity .3s, margin-left .3s;
+}
+
+.site-header.visible.pfp-active .nav-logo img {
+  opacity: 1;
+  margin-left: 0;
+}
+
+.nav-browse {
+  margin-left: var(--space-sm, 0.5rem);
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color .2s;
+}
+
+.nav-browse:hover {
+  color: var(--highlight-1);
+}
+
+/* -------- search bar -------------------------------------------- */
+.nav-search {
+  flex: 1;
+  max-width: 360px;
+  margin: 0 var(--space-md, 1rem);
+}
+
+.nav-search-input {
+  width: 100%;
+  padding: 0.45rem 1rem;
+  font-size: 0.875rem;
+  font-family: var(--font-family, inherit);
+  border: 1.5px solid var(--secondary-0);
+  border-radius: var(--radius-pill, 999px);
+  background: transparent;
+  color: var(--text-color);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.nav-search-input::placeholder {
+  color: var(--secondary-0);
+}
+
+.nav-search-input:focus {
+  border-color: var(--highlight-1);
+  box-shadow: 0 0 0 2px rgba(205, 149, 231, 0.15);
+}
+
+/* -------- inline nav links -------------------------------------- */
+.nav-inline {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: var(--space-xs, 0.25rem);
+}
+
+.dropdown-header {
+  display: flex;
+  align-items: center;
+}
+
+.nav-inline .dropbtn,
+.nav-panel-list .dropbtn {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-family: var(--font-family, inherit);
+  font-size: 0.875rem;
+  cursor: pointer;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-sm, 4px);
+  transition: background .2s, color .2s;
+}
+
+.dropbtn-link {
+  text-decoration: none;
+}
+
+.dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  padding-left: 0.35rem;
+  padding-right: 0.35rem;
+}
+
+.nav-caret {
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.nav-inline .dropbtn:hover,
+.nav-inline .dropbtn:focus-visible,
+.nav-panel-list .dropbtn:hover,
+.nav-panel-list .dropbtn:focus-visible {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--highlight-1);
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+/* -------- operator link (right side) ----------------------------- */
+.nav-operator-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-0);
+  padding: 0.3rem;
+  border-radius: 50%;
+  transition: color var(--transition-normal, 0.2s), background var(--transition-normal, 0.2s);
+  text-decoration: none;
+}
+.nav-operator-link:hover {
+  color: var(--highlight-1);
+  background: rgba(255, 255, 255, 0.06);
+}
+.nav-operator-link:focus-visible {
+  outline: 2px solid var(--highlight-1);
+  outline-offset: 2px;
+}
+
+/* -------- theme toggle ------------------------------------------ */
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  user-select: none;
+  color: var(--text-color);
+  padding: 0.25rem;
+  border-radius: var(--radius-sm, 4px);
+  transition: transform .3s;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--highlight-1);
+  outline-offset: 2px;
+}
+
+.theme-toggle.toggled #themeIcon {
+  transform: rotate(180deg);
+}
+
+#themeIcon {
+  display: inline-block;
+  transition: transform .3s;
+}
+
+/* -------- burger ------------------------------------------------ */
+.burger {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  position: relative;
+  transition: opacity .35s ease;
+}
+
+.burger:focus-visible {
+  outline: 2px solid var(--highlight-1);
+  outline-offset: 2px;
+}
+
+.burger .bar {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 3px;
+  background: var(--text-color);
+  border-radius: 2px;
+  transition: transform .3s ease, opacity .3s;
+}
+
+.burger .bar:nth-child(1) { top: 8px; }
+.burger .bar:nth-child(2) { top: 15px; }
+.burger .bar:nth-child(3) { top: 22px; }
+
+/* ---------- dropdown menus -------------------------------------- */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: none;
+  background: var(--primary-0);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md, 8px);
+  box-shadow: var(--shadow-md, 0 4px 16px rgba(0,0,0,0.25));
+  padding: var(--space-sm, 0.5rem) 0;
+  list-style: none;
+  margin: 0.25rem 0 0;
+  min-width: 160px;
+}
+
+.dropdown.forced-open > .dropdown-menu,
+.dropdown.open > .dropdown-menu {
+  display: block;
+}
+
+.dropdown-item {
+  list-style: none;
+}
+
+.dropdown-item a,
+.dropdown-item button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  white-space: nowrap;
+  color: var(--text-color);
+  text-decoration: none;
+  font-family: var(--font-family, inherit);
+  font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.dropdown-item a:hover,
+.dropdown-item a:focus-visible,
+.dropdown-item button:hover,
+.dropdown-item button:focus-visible {
+  background: rgba(205, 149, 231, 0.12);
+  color: var(--highlight-1);
+}
+
+/* ---------- mobile panel ---------------------------------------- */
+.nav-panel {
+  position: fixed;
+  top: 64px;
+  right: 0;
+  width: 280px;
+  max-height: 0;
+  overflow: hidden;
+  background: var(--primary-0);
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  transition: max-height .3s ease;
+  z-index: var(--z-fixed);
+}
+
+.nav-panel.mobile-open {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.nav-search-mobile {
+  padding: var(--space-md, 1rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.nav-panel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-panel-list > li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.nav-panel-list > li:last-child {
+  border-bottom: none;
+}
+
+.nav-panel-list .dropdown-header {
+  display: flex;
+  align-items: stretch;
+}
+
+.nav-panel-list .dropbtn-link {
+  flex: 1 1 auto;
+  text-align: left;
+  padding: 0.75rem 1rem;
+}
+
+.nav-panel-list .dropdown-toggle {
+  flex: 0 0 auto;
+  padding: 0.75rem 1rem;
+}
+
+.nav-panel-list .dropdown-menu {
+  position: static;
+  padding-left: var(--space-md, 1rem);
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  margin: 0;
+  display: none;
+}
+
+.nav-panel-list .dropdown.open > .dropdown-menu {
+  display: block;
+}
+
+/* ---------- responsiveness -------------------------------------- */
+@media (max-width: 980px) {
+  .nav-inline {
+    display: none;
+  }
+
+  .nav-search:not(.nav-search-mobile) {
+    display: none;
+  }
+
+  .burger {
+    display: block;
+    opacity: 0;
+  }
+
+  .theme-toggle {
+    margin-right: 40px;
+  }
+
+  body.breakpoint .theme-toggle {
+    margin-right: 12px;
+  }
+
+  body.breakpoint .burger {
+    opacity: 1;
+  }
+}
+
+/* ---------- bar animation (mobile) ------------------------------ */
+@media (max-width: 980px) {
+  .burger .bar {
+    animation: barIn .4s both;
+  }
+
+  .burger .bar:nth-child(2) {
+    animation-delay: .05s;
+  }
+
+  .burger .bar:nth-child(3) {
+    animation-delay: .10s;
+  }
+
+  @keyframes barIn {
+    from {
+      transform: translateX(30px);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}

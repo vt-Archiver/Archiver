@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MM/A - Coverage</title>
+
+  {% if favicon_svg_url %}<link rel="icon" type="image/svg+xml" href="{{ favicon_svg_url }}">{% endif %}
+  {% if favicon_png_url %}<link rel="icon" type="image/png" href="{{ favicon_png_url }}">{% endif %}
+  <link rel="shortcut icon" href="{{ favicon_shortcut_url }}">
+  {% if apple_touch_icon_url %}<link rel="apple-touch-icon" href="{{ apple_touch_icon_url }}">{% endif %}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='nav/nav-styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/scrollbars.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='coverage/coverage-styles.css') }}">
+</head>
+
+<body class="page-with-nav">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="header-container"></div>
+
+  <main id="main-content" class="main-content">
+    <section class="coverage-heading">
+      <h1 class="coverage-title">Archive Coverage</h1>
+      <p class="coverage-subtitle">Track what's archived and identify gaps in the collection.</p>
+    </section>
+
+    <!-- Stats summary -->
+    <section class="coverage-stats" id="coverageStats">
+      <div class="coverage-stat">
+        <span class="coverage-stat-value" id="statArchived">—</span>
+        <span class="coverage-stat-label">Archived</span>
+      </div>
+      <div class="coverage-stat" id="statKnownWrap" hidden>
+        <span class="coverage-stat-value" id="statKnown">—</span>
+        <span class="coverage-stat-label">Known</span>
+      </div>
+      <div class="coverage-stat" id="statCoverageWrap" hidden>
+        <span class="coverage-stat-value" id="statCoverage">—</span>
+        <span class="coverage-stat-label">Coverage</span>
+      </div>
+      <div class="coverage-stat" id="statMissingWrap" hidden>
+        <span class="coverage-stat-value" id="statMissing">—</span>
+        <span class="coverage-stat-label">Missing</span>
+      </div>
+    </section>
+
+    <!-- Timeline heatmap -->
+    <section class="coverage-timeline-section">
+      <h2 class="coverage-section-title">Monthly Timeline</h2>
+      <div id="coverageTimeline" class="coverage-timeline"></div>
+    </section>
+
+    <!-- Missing streams (only shown if stream_history data exists) -->
+    <section id="coverageMissing" class="coverage-missing-section" hidden>
+      <h2 class="coverage-section-title">Missing Streams</h2>
+      <p class="coverage-missing-hint">These streams are known but not yet archived.</p>
+      <div id="missingList" class="coverage-missing-list"></div>
+    </section>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script>
+    const partialUrls = {
+      nav   : "{{ url_for('partial_nav') }}",
+      footer: "{{ url_for('partial_footer') }}"
+    };
+  </script>
+  <script src="{{ url_for('static', filename='js/loadPartials.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/page-transitions.js') }}"></script>
+  <script src="{{ url_for('static', filename='nav/nav-script.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='coverage/coverage-script.js') }}"></script>
+</body>
+</html>
